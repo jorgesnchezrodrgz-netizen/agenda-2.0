@@ -93,6 +93,7 @@ body {
 .calendar-header h2 {
   margin: 0;
   text-align: center;
+  text-transform: capitalize;
 }
 
 .calendar-header button,
@@ -169,6 +170,11 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
+}
+
+.task-text {
+  word-break: break-word;
 }
 
 .task-text.completed {
@@ -179,6 +185,7 @@ body {
 .task-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .delete-btn {
@@ -203,5 +210,24 @@ body {
   .sidebar {
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-header {
+    gap: 10px;
+  }
+
+  .calendar-header h2 {
+    font-size: 1rem;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-actions {
+    justify-content: flex-start;
   }
 }
