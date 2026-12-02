@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda diaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Mi Agenda</h1>
+
+      <button id="todayBtn" class="primary-btn">Ir a hoy</button>
+
+      <div class="settings-box">
+        <h2>Ajustes</h2>
+
+        <label class="setting-row">
+          <span>Modo oscuro</span>
+          <input type="checkbox" id="darkModeToggle" />
+        </label>
+
+        <label class="setting-row">
+          <span>Activar notificaciones</span>
+          <input type="checkbox" id="notificationsToggle" />
+        </label>
+
+        <label class="setting-column">
+          <span>Hora de notificación</span>
+          <input type="time" id="notificationTime" value="09:30" />
+        </label>
+
+        <label class="setting-column">
+          <span>Días a revisar</span>
+          <select id="notificationRange">
+            <option value="1">Hoy</option>
+            <option value="2">Hoy y mañana</option>
+            <option value="3" selected>Próximos 3 días</option>
+            <option value="7">Próximos 7 días</option>
+          </select>
+        </label>
+
+        <div class="setting-column">
+          <span>Tipos de aviso</span>
+          <label><input type="checkbox" class="notifyType" value="pending" checked /> Tareas pendientes</label>
+          <label><input type="checkbox" class="notifyType" value="completed" /> Tareas completadas</label>
+        </div>
+
+        <button id="saveSettingsBtn" class="secondary-btn">Guardar ajustes</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="calendar-header">
+        <button id="prevDayBtn">←</button>
+        <h2 id="selectedDateTitle"></h2>
+        <button id="nextDayBtn">→</button>
+      </section>
+
+      <section class="task-entry">
+        <h3>Nueva tarea</h3>
+        <form id="taskForm">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Escribe una tarea..."
+            required
+          />
+          <button type="submit" class="primary-btn">Añadir</button>
+        </form>
+      </section>
+
+      <section class="task-list-section">
+        <h3>Tareas del día</h3>
+        <ul id="taskList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
